@@ -1,43 +1,53 @@
 import 'package:flutter/material.dart';
-void main(){
-  runApp(MyApp());
+
+void main() {
+  runApp(const ProfileWidget());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class ProfileWidget extends StatelessWidget {
+  const ProfileWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       home: Scaffold(
         backgroundColor: Colors.black,
         body: Center(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.telegram,
-                color: Colors.blue,
-                size: 100,
+              Text(
+                "Settings",
+                style: TextStyle(
+                  color: Colors.grey,
+                  fontSize: 35,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-              Icon(
-                Icons.telegram,
-                color: Colors.blue,
-                size: 100,
-              ),
-              Icon(
-                Icons.snapchat_outlined,
-                color: Colors.yellow,
-                size: 100,
+
+              SizedBox(height: 20),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  Icon(Icons.person, color: Colors.white, size: 45),
+                  SizedBox(width: 10),
+                  Text(
+                    "Avatar",
+                    style: TextStyle(color: Colors.white, fontSize: 25),
+                  ),
+                  SizedBox(width: 10),
+                  Icon(Icons.arrow_forward_ios, color: Colors.white),
+                ],
               ),
             ],
-          )
+          ),
         ),
       ),
     );
   }
 }
-
 /*
 *Text(
               "Flutter Rocks!",
